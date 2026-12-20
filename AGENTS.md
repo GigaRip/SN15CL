@@ -53,6 +53,30 @@ model timing, harness, packaging). A fix to a shared file must be mirrored to
 the siblings. Keep siblings self-contained for now (SN12CL's PR is still open);
 extracting a shared crate comes later.
 
+## GUI: don't copy these SN12CL bugs
+
+SN12CL's `ui/mod.rs` and `main.rs` differ from `CalculatorModel.swift` /
+`CalculatorView.swift` (identical in SN12C and SN15C) in seven ways, all verified
+against the Swift. Port these parts from the Swift, not from SN12CL:
+
+1. **PSE deadline** — don't `take()` `pause_until` every frame (the pause never
+   ends). Read it; clear it only when the pause is over.
+2. **PSE in the run loop** — don't call `calc.run(batch)`: it and `step()` clear
+   `pausing`, so a pause mid-batch is lost. As Swift does, call `step()` up to 25
+   times while `running && !pausing`. On a pause, set `running = false` for about 1 s so
+   X shows, not "running". Then set `pausing = false, running = true`.
+3. **`press` must release** — if `transient` is `None` after `key_down`, call
+   `key_up` at once (else `waking_with_on`/`held_action` linger).
+4. **No key repeat** — skip `egui::Event::Key { repeat: true, .. }` (Swift:
+   "key repeat is left out"). Prefer real down/up `Key` events over `Text` events
+   so typed keys get held displays like Swift's `onKeyPress(phases: [.down, .up])`.
+5. **Clicks within one frame** — drive keys and the back-flip from
+   `egui::Event::PointerButton` press/release events, not `button_down` polled per
+   frame, or quick clicks and touchpad taps are lost.
+6. **SST/BST hold-repeat in Program mode** — after 0.6 s, step every 0.15 s while
+   held (re-pressing g first for BST); stop on key up.
+7. **Save when a run ends** — save after the run loop stops, not only on keys.
+
 ## GitHub
 
 `GigaRip/SN15CL` doesn't exist yet. When it does, follow the SN12CL flow:
