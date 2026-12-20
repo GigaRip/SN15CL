@@ -83,11 +83,11 @@ locally until then.
 
 | Component | Status |
 | --- | --- |
-| Scaffold + proven engine copies | ⬜ |
-| Fixtures + replay harness | ⬜ |
-| Calculator state | ⬜ |
-| Ops/keycodes + programs (solve/integrate) | ⬜ |
-| Math functions (trig, stats, complex) | ⬜ |
-| Matrices | ⬜ |
-| GUI (face, LCD, back label, keyboard) | ⬜ |
-| Packaging (com.gigarip.sn15c) + README | ⬜ |
+| Scaffold + proven engine copies | ✅ |
+| Fixtures + replay harness | ✅ (4870 sequences) |
+| Calculator state | ✅ |
+| Ops/keycodes + programs (solve/integrate) | ✅ |
+| Math functions (trig, stats, complex) | ✅ |
+| Matrices | ✅ |
+| GUI (face, LCD, back label, keyboard) | ✅ (checked against SN15C's screenshots) |
+| Packaging (com.gigarip.sn15c) + README | 🟡 packaging files done; README, CI workflow, package test-build to do |
