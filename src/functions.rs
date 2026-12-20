@@ -214,7 +214,12 @@ impl Calculator {
                 let (xi, yi, zi, ti) = (self.ti, self.xi, self.yi, self.zi);
                 (self.xi, self.yi, self.zi, self.ti) = (xi, yi, zi, ti);
             }
-            Fn::Swap => std::mem::swap(&mut self.x, &mut self.y),
+            Fn::Swap => {
+                // The exchange swaps the whole registers: in Complex mode the
+                // imaginary parts go with them.
+                std::mem::swap(&mut self.x, &mut self.y);
+                std::mem::swap(&mut self.xi, &mut self.yi);
+            }
             Fn::LastX => self.push_with(self.last_x, self.last_xi),
             Fn::Pi => self.push(Value::Number(DecimalFloat::PI)),
 
