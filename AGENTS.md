@@ -75,9 +75,10 @@ it keeps:
 
 ## GitHub
 
-`GigaRip/SN15CL` doesn't exist yet. When it does, follow the SN12CL flow:
-fork, merge its license commit with `--allow-unrelated-histories`, PR. Commit
-locally until then.
+The official home is `GigaRip/SN15CL`. Work reaches it as in SN12CL: from the
+`guirossibrum/SN15CL` fork, by pull request into `main`. The port's history was
+joined to upstream's first commit (the license files) with
+`--allow-unrelated-histories`.
 
 ## Status tracker
 
@@ -90,4 +91,4 @@ locally until then.
 | Math functions (trig, stats, complex) | ✅ |
 | Matrices | ✅ |
 | GUI (face, LCD, back label, keyboard) | ✅ (checked against SN15C's screenshots) |
-| Packaging (com.gigarip.sn15c) + README | 🟡 packaging files done; README, CI workflow, package test-build to do |
+| Packaging (com.gigarip.sn15c) + README | ✅ (tarball, .deb, .rpm, AppImage built in Ubuntu 22.04; Flatpak by CI) |
