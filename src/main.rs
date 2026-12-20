@@ -25,6 +25,9 @@ fn main() -> eframe::Result {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([front::DESIGN.x, front::DESIGN.y])
             .with_resizable(false)
+            // Only the case is drawn: around its rounded corners the desktop shows through,
+            // as in the Swift app's window and its screenshots.
+            .with_transparent(true)
             .with_title("SN-15C")
             // Matches the .desktop file, so launchers and docks pair the window with it.
             .with_app_id("com.gigarip.sn15c"),
@@ -143,6 +146,11 @@ impl App {
 }
 
 impl eframe::App for App {
+    /// Nothing behind the case, so its rounded corners show the desktop.
+    fn clear_color(&self, _visuals: &egui::Visuals) -> [f32; 4] {
+        [0.0; 4]
+    }
+
     fn update(&mut self, ctx: &Context, _frame: &mut eframe::Frame) {
         egui::CentralPanel::default()
             .frame(egui::Frame::none())

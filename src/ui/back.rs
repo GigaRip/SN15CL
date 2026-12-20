@@ -382,8 +382,13 @@ fn draw_case(c: &Canvas) {
     let mut slope = arc((12.0, 12.0), 12.0, PI, 1.5 * PI, false);
     slope.extend(arc((w - 12.0, 12.0), 12.0, 1.5 * PI, 2.0 * PI, false));
     slope.extend([(w, crease), (0.0, crease)]);
-    let top = Color32::from_white_alpha((0.075f32 * 255.0).round() as u8);
-    let bottom = Color32::from_white_alpha((0.03f32 * 255.0).round() as u8);
+    // White at that opacity, blended as SwiftUI blends it, in sRGB. (`from_white_alpha`
+    // takes the opacity as linear light, which comes out about twice as bright.)
+    let white = |opacity: f32| {
+        let a = (opacity * 255.0).round() as u8;
+        Color32::from_rgba_premultiplied(a, a, a, a)
+    };
+    let (top, bottom) = (white(0.075), white(0.03));
     c.fill_with(&slope, |(_, y)| lerp(top, bottom, y / crease));
     c.stroke_in(&[(1.0, crease), (w - 1.0, crease)], 1.5, grey(0.05));
     c.stroke_in(&[(1.0, crease + 1.5), (w - 1.0, crease + 1.5)], 0.7, grey(0.2));
