@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SN-15C
+GenericName=Scientific Calculator
+Comment=Recreation of the HP-15C advanced programmable scientific calculator
+Exec=sn15c
+Icon=com.gigarip.sn15c
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.gigarip.sn15c
+Categories=Utility;Calculator;
+Keywords=calculator;scientific;15C;RPN;matrices;solve;integrate;
