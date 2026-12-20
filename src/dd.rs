@@ -34,8 +34,13 @@ impl Dd {
 
     pub const ZERO: Dd = Dd::new(0.0);
     pub const ONE: Dd = Dd::new(1.0);
+    // The high halves are the f64 constants to the last bit, written as the Swift app's
+    // DoubleDouble.swift writes them; clippy takes them for hand-typed approximations.
+    #[allow(clippy::approx_constant)]
     pub const PI: Dd = Dd::new_hi_lo(3.141592653589793, 1.2246467991473532e-16);
+    #[allow(clippy::approx_constant)]
     pub const HALF_PI: Dd = Dd::new_hi_lo(1.5707963267948966, 6.123233995736766e-17);
+    #[allow(clippy::approx_constant)]
     pub const LN10: Dd = Dd::new_hi_lo(2.302585092994046, -2.1707562233822494e-16);
 
     /// A right angle as the calculator knows it, from π to 13 digits. Reducing radians by
