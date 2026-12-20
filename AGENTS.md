@@ -9,7 +9,7 @@ behavior, same displays, firmware quirks included.
 
 ## The reuse rule — read first
 
-SN12C was ported first and is **proven**: `~/Documents/SN12CL` (83 tests green,
+SN12C was ported first and is **proven**: `~/Documents/Code/SN12CL` (83 tests green,
 engine verified against 12 recordings of HP's microcode). The two Swift apps
 share most of their core. **Copy proven code; don't rewrite it.**
 

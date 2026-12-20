@@ -129,13 +129,9 @@ impl Calculator {
 
     // MARK: - Execution
 
-    /// Runs the program until it stops. The app steps the program itself so it
-    /// can show progress; this is for tests and anything else that wants the result.
-    pub fn run(&mut self) {
-        self.run_max(5_000_000);
-    }
-
-    pub fn run_max(&mut self, max_steps: usize) {
+    /// Runs the program for at most `max_steps` lines, or until it stops. Named as in
+    /// SN12CL, whose app calls it a batch at a time.
+    pub fn run(&mut self, max_steps: usize) {
         let mut steps = 0;
         while self.running && steps < max_steps {
             if self.pausing {
@@ -146,6 +142,11 @@ impl Calculator {
         }
     }
 
+    /// Runs the program until it stops, with the default step limit.
+    pub fn run_default(&mut self) {
+        self.run(5_000_000);
+    }
+
     /// Executes the instruction on the current line and moves to the next.
     pub fn step(&mut self) {
         self.pausing = false;
@@ -153,18 +154,22 @@ impl Calculator {
             self.pc = 1;
         }
         let line = self.pc;
-        let outcome: Result<(), CalcError> = (|| {
-            if self.pc > self.program.len() {
-                // The end of memory acts as RTN, and like RTN it ends a number being keyed in
-                // and enables stack lift.
-                self.end_entry();
-                self.enable_lift();
-                return self.return_from_subroutine();
+        let outcome: Result<(), CalcError> = if self.pc > self.program.len() {
+            // The end of memory acts as RTN, and like RTN it ends a number being keyed in
+            // and enables stack lift.
+            self.end_entry();
+            self.enable_lift();
+            match self.return_from_subroutine() {
+                // As in SN15C, a return from the end of memory that succeeds leaves the
+                // line where the return put it, even if SOLVE has just set Error 8.
+                Ok(()) => return,
+                Err(failure) => Err(failure),
             }
+        } else {
             self.pc += 1;
             let instruction = self.program[line - 1].clone();
             self.perform(instruction.op, true, instruction.user)
-        })();
+        };
         if let Err(failure) = outcome {
             self.error = Some(failure.code());
         }
