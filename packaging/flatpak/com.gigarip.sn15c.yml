@@ -1,0 +1,42 @@
+# Flatpak manifest for SN-15C. Build with packaging/build-flatpak.sh.
+#
+# Cargo fetches the crates over the network during the build (build-args below).
+# That is fine for a bundle offered for download; a Flathub submission instead
+# vendors them with flatpak-cargo-generator and drops --share=network.
+id: com.gigarip.sn15c
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: sn15c
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  build-args:
+    - --share=network
+  env:
+    CARGO_HOME: /run/build/sn15c/cargo
+modules:
+  - name: sn15c
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --locked
+      - install -Dm755 target/release/sn15c /app/bin/sn15c
+      - install -Dm644 packaging/linux/${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 packaging/linux/${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - cp -r assets/icons /app/share/icons
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - target
+          - dist
+          - SN15C
+          - .flatpak-build
+          - .flatpak-repo
+          - .flatpak-builder

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.gigarip.sn15c</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <name>SN-15C</name>
+  <summary>Recreation of the HP-15C advanced programmable scientific calculator</summary>
+  <developer id="com.gigarip">
+    <name>Guilherme Rossi Brum</name>
+  </developer>
+  <description>
+    <p>
+      SN-15C recreates the HP-15C advanced programmable scientific calculator, with
+      its keyboard, display and RPN stack. Its arithmetic follows the original
+      firmware digit for digit, checked against displays recorded from the real machine.
+    </p>
+    <ul>
+      <li>Logarithms, powers, trigonometry, hyperbolics and complex mode</li>
+      <li>Statistics and linear regression</li>
+      <li>The five matrices A to E, with LU decomposition and the MATRIX functions</li>
+      <li>Keystroke programs, SOLVE and numerical integration</li>
+      <li>Continuous memory: the calculator wakes where you left it</li>
+    </ul>
+    <p>
+      A Linux port of SN-15C for macOS by GigaRip LLC.
+    </p>
+  </description>
+  <url type="homepage">https://sn15c.com</url>
+  <url type="vcs-browser">https://github.com/GigaRip/SN15CL</url>
+  <launchable type="desktop-id">com.gigarip.sn15c.desktop</launchable>
+  <provides>
+    <binary>sn15c</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+    <category>Calculator</category>
+  </categories>
+  <keywords>
+    <keyword>calculator</keyword>
+    <keyword>scientific</keyword>
+    <keyword>RPN</keyword>
+  </keywords>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-19"/>
+  </releases>
+</component>

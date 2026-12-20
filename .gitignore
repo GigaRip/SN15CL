@@ -1,0 +1,9 @@
+# Original macOS/SwiftUI source kept for reference only — never commit it.
+/SN15C/
+
+# Rust build artifacts
+/target
+
+# Packaging output
+/dist/
+.flatpak-*
